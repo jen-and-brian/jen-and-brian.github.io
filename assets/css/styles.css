@@ -178,9 +178,7 @@ p {
 .page-hero--home .hero-name,
 .page-hero--home .hero-ampersand,
 .page-hero--home .home-date,
-.page-hero--home .home-location,
-.page-hero--home .home-countdown,
-.page-hero--home .button-rsvp {
+.page-hero--home .home-location {
   opacity: 0;
   transform: translateY(10px);
   animation: hero-fade-up 640ms ease forwards;
@@ -199,19 +197,11 @@ p {
 }
 
 .page-hero--home .home-date {
-  animation-delay: 520ms;
-}
-
-.page-hero--home .home-location {
   animation-delay: 660ms;
 }
 
-.page-hero--home .home-countdown {
+.page-hero--home .home-location {
   animation-delay: 800ms;
-}
-
-.page-hero--home .button-rsvp {
-  animation-delay: 940ms;
 }
 
 @keyframes hero-fade-up {
@@ -250,35 +240,27 @@ p {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
 }
 
-.home-countdown {
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: #f0f0f0;
-  margin: 0 0 2rem;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+.confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.button-rsvp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 0.8rem 2.2rem;
-  border-radius: 999px;
-  background: var(--brand);
-  color: #fff;
-  border: 1px solid var(--brand);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 16px;
-  transition: transform 180ms ease, background-color 180ms ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.confetti-piece {
+  position: absolute;
+  top: -1rem;
+  width: 7px;
+  height: 12px;
+  opacity: 0.85;
+  animation: confetti-fall linear infinite;
 }
 
-.button-rsvp:hover,
-.button-rsvp:focus-visible {
-  background: var(--brand-dark);
-  transform: translateY(-2px);
+@keyframes confetti-fall {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+  }
 }
 
 /* ---- Site header ---- */
@@ -1107,11 +1089,15 @@ h3 {
   .page-hero--home .hero-name,
   .page-hero--home .hero-ampersand,
   .page-hero--home .home-date,
-  .page-hero--home .home-location,
-  .page-hero--home .home-countdown,
-  .page-hero--home .button-rsvp {
+  .page-hero--home .home-location {
     opacity: 1;
     transform: none;
+    animation: none;
+  }
+
+  .confetti-piece {
+    top: var(--rest-top);
+    transform: rotate(var(--rest-rotation));
     animation: none;
   }
 
@@ -1146,10 +1132,6 @@ h3 {
 
   .page-hero--home .hero-details {
     gap: 0.3rem;
-  }
-
-  .page-hero--home .home-countdown {
-    margin-bottom: 1rem;
   }
 
   .page-hero--minimal {
@@ -1221,10 +1203,6 @@ h3 {
 
   .page-hero--home .home-location {
     font-size: 16px;
-  }
-
-  .page-hero--home .home-countdown {
-    margin-bottom: 0.6rem;
   }
 }
 

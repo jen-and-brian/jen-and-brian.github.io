@@ -103,24 +103,21 @@ if (pageHero && siteHeader) {
   updateHeader();
 }
 
-// Live countdown to the wedding date
-const countdownEl = document.querySelector('[data-countdown]');
-if (countdownEl) {
-  const target = new Date(countdownEl.dataset.countdown);
-  const tick = () => {
-    const diff = target - Date.now();
-    if (diff <= 0) {
-      countdownEl.textContent = 'Today is the day!';
-      return;
-    }
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    countdownEl.textContent = `${d} days  ${h} hrs  ${m} mins  ${s} secs`;
-  };
-  tick();
-  setInterval(tick, 1000);
+const confetti = document.querySelector('[data-confetti]');
+if (confetti) {
+  const colors = ['#fff8e7', '#e7ca83', '#d9a8a0', '#b8c99a'];
+  for (let i = 0; i < 36; i += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.animationDuration = `${7 + Math.random() * 6}s`;
+    piece.style.animationDelay = `${-Math.random() * 13}s`;
+    piece.style.setProperty('--drift', `${Math.random() * 100 - 50}px`);
+    piece.style.setProperty('--rest-top', `${Math.random() * 100}%`);
+    piece.style.setProperty('--rest-rotation', `${Math.random() * 360}deg`);
+    confetti.appendChild(piece);
+  }
 }
 
 // Image carousel
