@@ -33,9 +33,3 @@ This repository is configured for root-level GitHub Pages hosting (`jen-and-bria
 
 - Push to the `main` branch.
 - Site publishes at `https://jen-and-brian.github.io/`.
-
-## RSVP
-
-RSVP is handled externally via WithJoy:
-
-- `https://withjoy.com/jen-and-brian-2026`
